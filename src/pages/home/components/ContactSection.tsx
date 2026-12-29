@@ -2,7 +2,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { kiralSite } from '../../../lib/kiral-content';
 
-export default function ContactSection() {
+export default function ContactSection({ asPage = false }: { asPage?: boolean }) {
+  const Heading: 'h1' | 'h2' = asPage ? 'h1' : 'h2';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
@@ -56,14 +57,15 @@ export default function ContactSection() {
               <p className="text-xs font-semibold tracking-[0.25em] uppercase text-sky-400 mb-3">
                 ANFRAGE FÜR SANIERUNG &amp; FASSADE
               </p>
-              <h2 className="text-3xl md:text-4xl font-semibold mb-4 text-slate-50">
+              <Heading className="text-3xl md:text-4xl font-semibold mb-4 text-slate-50">
                 Kontakt &amp; Projektanfrage
-              </h2>
+              </Heading>
               <p className="text-base md:text-lg mb-8 text-slate-300">
                 Beschreiben Sie kurz Ihr Vorhaben in den Bereichen Sanierung, Wärmedämmverbundsysteme,
                 Putzarbeiten, Abbruch oder Fassadengestaltung. Wir melden uns mit Rückfragen oder einem
                 Vorschlag für das weitere Vorgehen.
               </p>
+              {asPage && <a className="inline-flex min-h-11 items-center text-sky-300 underline underline-offset-4" href="#anfrageformular">Zum Anfrageformular</a>}
             </div>
 
             {/* Ablauf als Timeline */}
@@ -144,7 +146,7 @@ export default function ContactSection() {
           {/* Rechte Spalte: Formular-Card */}
           <div className="lg:translate-y-3">
             <div className="rounded-3xl bg-slate-900/90 border border-slate-700/80 shadow-[0_22px_70px_rgba(15,23,42,0.85)] px-6 py-7 md:px-7 md:py-8">
-              <form className="grid gap-5 text-left" onSubmit={handleSubmit}>
+              <form id="anfrageformular" className="grid scroll-mt-24 gap-5 text-left" onSubmit={handleSubmit}>
                 <div>
                   <p className="text-sm text-slate-200">
                     Über dieses Formular können Sie uns Projektdaten schicken. Wir prüfen die Angaben und melden

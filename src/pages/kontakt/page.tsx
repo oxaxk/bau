@@ -9,7 +9,7 @@ export default function KontaktPage() {
       path="/kontakt"
       className="bg-white"
     >
-      <ContactSection />
+      <ContactSection asPage />
     </PageShell>
   );
 }
